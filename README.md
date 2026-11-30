@@ -556,3 +556,9 @@ MIT. See the `LICENSE` file. Free to use in personal and commercial projects.
 ## Author
 
 Built and shared by Farjad Tahir. If you use it and it helps, a star on the repository is a nice way to say so.
+
+## Support
+
+Perfscope is free and always will be. If it saved you time and you would like to support its upkeep, you can buy me a coffee.
+
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/B5Y52BKCTP)
