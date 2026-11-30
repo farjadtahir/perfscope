@@ -5,13 +5,13 @@ declare(strict_types=1);
 namespace Perfscope\Tests\Unit;
 
 use PDO;
-use PHPUnit\Framework\Attributes\CoversClass;
-use PHPUnit\Framework\Attributes\Test;
-use PHPUnit\Framework\TestCase;
 use Perfscope\Config;
 use Perfscope\Database\ProfiledPdo;
 use Perfscope\Database\ProfiledStatement;
 use Perfscope\Profiler;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\TestCase;
 
 #[CoversClass(ProfiledPdo::class)]
 #[CoversClass(ProfiledStatement::class)]

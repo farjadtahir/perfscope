@@ -91,7 +91,7 @@ final readonly class Report
     {
         $spans = $this->spans;
 
-        usort($spans, static fn (Span $a, Span $b): int => $b->selfNs() <=> $a->selfNs());
+        usort($spans, static fn(Span $a, Span $b): int => $b->selfNs() <=> $a->selfNs());
 
         return array_slice($spans, 0, max(0, $limit));
     }
@@ -106,10 +106,10 @@ final readonly class Report
         $threshold = $this->config->slowSpanMs;
         $slow = array_values(array_filter(
             $this->spans,
-            static fn (Span $span): bool => $span->durationMs() >= $threshold,
+            static fn(Span $span): bool => $span->durationMs() >= $threshold,
         ));
 
-        usort($slow, static fn (Span $a, Span $b): int => $b->durationNs() <=> $a->durationNs());
+        usort($slow, static fn(Span $a, Span $b): int => $b->durationNs() <=> $a->durationNs());
 
         return $slow;
     }
@@ -124,10 +124,10 @@ final readonly class Report
         $threshold = $this->config->slowQueryMs;
         $slow = array_values(array_filter(
             $this->queries,
-            static fn (QueryRecord $query): bool => $query->durationMs() >= $threshold,
+            static fn(QueryRecord $query): bool => $query->durationMs() >= $threshold,
         ));
 
-        usort($slow, static fn (QueryRecord $a, QueryRecord $b): int => $b->durationNs <=> $a->durationNs);
+        usort($slow, static fn(QueryRecord $a, QueryRecord $b): int => $b->durationNs <=> $a->durationNs);
 
         return $slow;
     }
@@ -160,7 +160,7 @@ final readonly class Report
 
         usort(
             $duplicates,
-            static fn (DuplicateQuery $a, DuplicateQuery $b): int => [$b->count, $b->totalNs] <=> [$a->count, $a->totalNs],
+            static fn(DuplicateQuery $a, DuplicateQuery $b): int => [$b->count, $b->totalNs] <=> [$a->count, $a->totalNs],
         );
 
         return $duplicates;
@@ -227,20 +227,20 @@ final readonly class Report
             'total_ms' => round($this->totalMs(), 4),
             'pre_boot_ms' => round($this->preBootMs, 4),
             'untracked_ms' => round($this->untrackedNs() / 1_000_000, 4),
-            'spans' => array_map(static fn (Span $span): array => $span->toArray(), $this->spans),
-            'marks' => array_map(static fn (Mark $mark): array => $mark->toArray(), $this->marks),
+            'spans' => array_map(static fn(Span $span): array => $span->toArray(), $this->spans),
+            'marks' => array_map(static fn(Mark $mark): array => $mark->toArray(), $this->marks),
             'categories' => $categories,
             'queries' => [
                 'count' => count($this->queries),
                 'total_ms' => round($this->queryTotalNs() / 1_000_000, 4),
-                'items' => array_map(static fn (QueryRecord $query): array => $query->toArray(), $this->queries),
+                'items' => array_map(static fn(QueryRecord $query): array => $query->toArray(), $this->queries),
                 'repeated' => array_map(
-                    static fn (DuplicateQuery $duplicate): array => $duplicate->toArray(),
+                    static fn(DuplicateQuery $duplicate): array => $duplicate->toArray(),
                     $this->duplicateQueries(),
                 ),
             ],
             'advisories' => array_map(
-                static fn (Advisory $advisory): array => $advisory->toArray(),
+                static fn(Advisory $advisory): array => $advisory->toArray(),
                 $this->advisories(),
             ),
             'dropped' => [

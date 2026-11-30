@@ -99,7 +99,7 @@ final class Benchmark
             $results[] = self::run($callback, $iterations, $warmup, (string) $name, $clock);
         }
 
-        usort($results, static fn (BenchmarkResult $a, BenchmarkResult $b): int => $a->meanNs <=> $b->meanNs);
+        usort($results, static fn(BenchmarkResult $a, BenchmarkResult $b): int => $a->meanNs <=> $b->meanNs);
 
         return $results;
     }

@@ -4,9 +4,6 @@ declare(strict_types=1);
 
 namespace Perfscope\Tests\Unit;
 
-use PHPUnit\Framework\Attributes\CoversClass;
-use PHPUnit\Framework\Attributes\Test;
-use PHPUnit\Framework\TestCase;
 use Perfscope\Config;
 use Perfscope\Profiler;
 use Perfscope\Report;
@@ -15,6 +12,9 @@ use Perfscope\Reporter\JsonReporter;
 use Perfscope\Reporter\ServerTimingReporter;
 use Perfscope\Reporter\TextReporter;
 use Perfscope\Tests\Support\FakeClock;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\TestCase;
 
 #[CoversClass(TextReporter::class)]
 #[CoversClass(JsonReporter::class)]

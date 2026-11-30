@@ -31,9 +31,9 @@ $profiler->mark('configuration ready');
 // Spans can nest. The parent's "self" time excludes its children.
 $profiler->start('build page', 'view');
 
-$profiler->measure('render header', static fn () => usleep(6_000), 'view');
-$profiler->measure('render products', static fn () => usleep(55_000), 'view');
-$profiler->measure('render footer', static fn () => usleep(4_000), 'view');
+$profiler->measure('render header', static fn() => usleep(6_000), 'view');
+$profiler->measure('render products', static fn() => usleep(55_000), 'view');
+$profiler->measure('render footer', static fn() => usleep(4_000), 'view');
 
 $profiler->stop('build page');
 

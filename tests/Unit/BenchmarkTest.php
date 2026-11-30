@@ -5,12 +5,12 @@ declare(strict_types=1);
 namespace Perfscope\Tests\Unit;
 
 use InvalidArgumentException;
-use PHPUnit\Framework\Attributes\CoversClass;
-use PHPUnit\Framework\Attributes\Test;
-use PHPUnit\Framework\TestCase;
 use Perfscope\Benchmark\Benchmark;
 use Perfscope\Reporter\BenchmarkTextReporter;
 use Perfscope\Tests\Support\FakeClock;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\TestCase;
 
 #[CoversClass(Benchmark::class)]
 #[CoversClass(BenchmarkTextReporter::class)]
@@ -64,7 +64,7 @@ final class BenchmarkTest extends TestCase
     {
         $this->expectException(InvalidArgumentException::class);
 
-        $result = Benchmark::run(static fn (): null => null, iterations: 0);
+        $result = Benchmark::run(static fn(): null => null, iterations: 0);
         unset($result);
     }
 
@@ -82,7 +82,7 @@ final class BenchmarkTest extends TestCase
             },
         ], iterations: 10, warmup: 0, clock: $clock);
 
-        $this->assertSame(['quick', 'slow'], array_map(static fn ($r): string => $r->name, $results));
+        $this->assertSame(['quick', 'slow'], array_map(static fn($r): string => $r->name, $results));
 
         $table = (new BenchmarkTextReporter())->render($results);
 

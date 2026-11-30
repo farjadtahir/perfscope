@@ -25,7 +25,7 @@ $results = Benchmark::compare([
 
         return $sum;
     },
-    'array_map + sum' => static fn (): int => array_sum(array_map(static fn (int $n): int => $n * 2, $numbers)),
+    'array_map + sum' => static fn(): int => array_sum(array_map(static fn(int $n): int => $n * 2, $numbers)),
 ], iterations: 3_000, warmup: 100);
 
 echo (new BenchmarkTextReporter())->render($results);

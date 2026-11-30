@@ -4,9 +4,6 @@ declare(strict_types=1);
 
 namespace Perfscope\Tests\Unit;
 
-use PHPUnit\Framework\Attributes\CoversClass;
-use PHPUnit\Framework\Attributes\Test;
-use PHPUnit\Framework\TestCase;
 use Perfscope\Config;
 use Perfscope\Exception\ProfilerException;
 use Perfscope\Perfscope;
@@ -16,6 +13,9 @@ use Perfscope\Sink\CallbackSink;
 use Perfscope\Sink\FileSink;
 use Perfscope\Sink\OutputSink;
 use Perfscope\Tests\Support\FakeClock;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\TestCase;
 
 #[CoversClass(Perfscope::class)]
 #[CoversClass(FileSink::class)]
@@ -98,7 +98,7 @@ final class SinkAndFacadeTest extends TestCase
         $profiler = Perfscope::boot(new Config(), new FakeClock());
 
         Perfscope::start('outer');
-        $value = Perfscope::measure('inner', static fn (): string => 'result');
+        $value = Perfscope::measure('inner', static fn(): string => 'result');
         Perfscope::stop('outer');
         Perfscope::mark('after');
         Perfscope::query('SELECT 1', 1.0);

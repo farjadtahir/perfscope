@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace Perfscope\Tests\Unit;
 
-use PHPUnit\Framework\Attributes\CoversClass;
-use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\Attributes\Test;
-use PHPUnit\Framework\TestCase;
 use Perfscope\Support\Format;
 use Perfscope\Support\IniValue;
 use Perfscope\Support\SqlNormalizer;
 use Perfscope\Support\Statistics;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\TestCase;
 
 #[CoversClass(Format::class)]
 #[CoversClass(IniValue::class)]

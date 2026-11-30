@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace Perfscope\Tests\Unit;
 
-use PHPUnit\Framework\Attributes\CoversClass;
-use PHPUnit\Framework\Attributes\Test;
-use PHPUnit\Framework\TestCase;
 use Perfscope\Config;
 use Perfscope\Exception\ProfilerException;
 use Perfscope\Profiler;
 use Perfscope\Span;
 use Perfscope\Tests\Support\FakeClock;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\TestCase;
 use RuntimeException;
 
 #[CoversClass(Profiler::class)]
@@ -175,7 +175,7 @@ final class ProfilerTest extends TestCase
         $profiler = $this->profiler(new Config(enabled: false));
 
         $this->assertFalse($profiler->start('x'));
-        $this->assertSame('ok', $profiler->measure('y', static fn (): string => 'ok'));
+        $this->assertSame('ok', $profiler->measure('y', static fn(): string => 'ok'));
         $profiler->mark('m');
         $profiler->recordQuery('SELECT 1', 1.0);
 
@@ -207,7 +207,7 @@ final class ProfilerTest extends TestCase
         $profiler = $this->profiler(new Config(maxSpans: 1));
 
         $profiler->start('work');
-        $profiler->measure('work', static fn (): null => null);
+        $profiler->measure('work', static fn(): null => null);
         $profiler->stop('work');
 
         $this->assertCount(1, $profiler->finish()->spans);

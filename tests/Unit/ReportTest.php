@@ -4,9 +4,6 @@ declare(strict_types=1);
 
 namespace Perfscope\Tests\Unit;
 
-use PHPUnit\Framework\Attributes\CoversClass;
-use PHPUnit\Framework\Attributes\Test;
-use PHPUnit\Framework\TestCase;
 use Perfscope\Advice\Advisor;
 use Perfscope\Advice\Severity;
 use Perfscope\Config;
@@ -15,6 +12,9 @@ use Perfscope\Environment\RequestContext;
 use Perfscope\Profiler;
 use Perfscope\Report;
 use Perfscope\Tests\Support\FakeClock;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\TestCase;
 
 #[CoversClass(Report::class)]
 #[CoversClass(Advisor::class)]
@@ -42,7 +42,7 @@ final class ReportTest extends TestCase
         $profiler->stop('wrapper');
 
         $names = array_map(
-            static fn ($span): string => $span->name,
+            static fn($span): string => $span->name,
             $profiler->finish()->spansBySelfTime(2),
         );
 
@@ -132,7 +132,7 @@ final class ReportTest extends TestCase
         }
 
         $codes = array_map(
-            static fn ($advisory): string => $advisory->code,
+            static fn($advisory): string => $advisory->code,
             $profiler->finish()->advisories(),
         );
 
@@ -144,7 +144,7 @@ final class ReportTest extends TestCase
     {
         $report = $this->reportWithEnvironment($this->environment(xdebugMode: 'debug', assertionsActive: true));
 
-        $codes = array_map(static fn ($advisory): string => $advisory->code, $report->advisories());
+        $codes = array_map(static fn($advisory): string => $advisory->code, $report->advisories());
 
         $this->assertContains('xdebug_active', $codes);
         $this->assertContains('assertions_active', $codes);
@@ -158,7 +158,7 @@ final class ReportTest extends TestCase
             $this->environment(memoryLimitBytes: 100_000_000, peakMemoryBytes: 90_000_000),
         );
 
-        $codes = array_map(static fn ($advisory): string => $advisory->code, $report->advisories());
+        $codes = array_map(static fn($advisory): string => $advisory->code, $report->advisories());
 
         $this->assertContains('memory_near_limit', $codes);
     }
@@ -182,7 +182,7 @@ final class ReportTest extends TestCase
         $profiler->stop('tiny');
 
         $codes = array_map(
-            static fn ($advisory): string => $advisory->code,
+            static fn($advisory): string => $advisory->code,
             Advisor::analyse($profiler->finish()),
         );
 

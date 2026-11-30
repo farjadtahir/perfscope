@@ -49,7 +49,7 @@ final class Advisor
         // Stable sort: warnings first, original order kept inside each group.
         usort(
             $advisories,
-            static fn (Advisory $a, Advisory $b): int => ($a->severity === Severity::Warning ? 0 : 1)
+            static fn(Advisory $a, Advisory $b): int => ($a->severity === Severity::Warning ? 0 : 1)
                 <=> ($b->severity === Severity::Warning ? 0 : 1),
         );
 
