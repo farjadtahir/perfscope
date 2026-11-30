@@ -125,12 +125,16 @@ final readonly class Environment
      * Converts the seconds and microseconds that getrusage() reports into
      * milliseconds.
      *
-     * @param array<string, int> $usage
+     * @param array<int|string, mixed> $usage
      */
     private static function cpuMilliseconds(array $usage, string $prefix): float
     {
         $seconds = $usage[$prefix . '.tv_sec'] ?? 0;
         $microseconds = $usage[$prefix . '.tv_usec'] ?? 0;
+
+        if (!is_int($seconds) || !is_int($microseconds)) {
+            return 0.0;
+        }
 
         return round(($seconds * 1_000) + ($microseconds / 1_000), 2);
     }
