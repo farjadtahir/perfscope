@@ -1,0 +1,56 @@
+{
+    "name": "farjadtahir/perfscope",
+    "description": "Zero dependency PHP performance profiler for timing spans, database queries, memory and micro benchmarks. Works in any PHP project or framework.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "profiler",
+        "profiling",
+        "performance",
+        "benchmark",
+        "optimization",
+        "laravel",
+        "symfony",
+        "wordpress"
+    ],
+    "authors": [
+        {
+            "name": "Farjad Tahir"
+        }
+    ],
+    "require": {
+        "php": "^8.4"
+    },
+    "require-dev": {
+        "laravel/pint": "^1.0",
+        "phpstan/phpstan": "^2.0",
+        "phpunit/phpunit": "^12.0 || ^13.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Perfscope\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Perfscope\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "analyse": "phpstan analyse --memory-limit=512M",
+        "style": "pint --test",
+        "style:fix": "pint",
+        "check": [
+            "@style",
+            "@analyse",
+            "@test"
+        ]
+    },
+    "config": {
+        "sort-packages": true,
+        "optimize-autoloader": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
